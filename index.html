@@ -1,11 +1,66 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas Piani!</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
 </head>
 <body>
-    
+  <!-- Kontainer efek salju -->
+  <div id="snow-container"></div>
+
+  <!-- Dekorasi latar belakang -->
+  <div class="snowman" aria-hidden="true"> 
+    <div class="snowman-head">
+      <span class="eye left"></span>
+      <span class="eye right"></span>
+      <span class="nose"></span>
+    </div>
+    <div class="snowman-body-mid"></div>
+    <div class="snowman-body-bottom"></div>
+  </div>
+
+  <div class="tree" aria-hidden="true">
+    <div class="tree-layer top"></div>
+    <div class="tree-layer mid"></div>
+    <div class="tree-layer bottom"></div>
+    <div class="tree-trunk"></div>
+  </div>
+
+  <!-- Konten utama (Amplop) -->
+  <main class="scene">
+    <button class="envelope-wrapper" id="openLetter" aria-label="Buka amplop ucapan Natal">
+      <div class="envelope">
+        <div class="flap-left"></div>
+        <div class="flap-right"></div>
+        <div class="flap-bottom"></div>
+        <div class="flap-top"></div>
+        <div class="seal">🎄</div>
+      </div>
+    </button>
+    <p class="hint-text">Klik Amplopnya Piani! 🎁</p>
+  </main>
+
+  <!-- Modal Surat -->
+  <div class="letter-overlay" id="letterOverlay" aria-hidden="true">
+    <div class="letter-card" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+      <button class="close-btn" id="closeLetter" aria-label="Tutup surat">&times;</button>
+      
+      <div class="letter-content">
+        <div class="letter-icons">🦌 ✨</div>
+        <h1 id="letterTitle">Merry Christmas Piani! 🎅</h1>
+        <hr class="dashed-divider" />
+
+        <!-- Edit isi surat di bawah ini -->
+        <p>lorem ipsum dolor sit amet</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
