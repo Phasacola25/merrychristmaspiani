@@ -1,0 +1,334 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background-color: #223c24;
+  font-family: 'Quicksand', sans-serif;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* Efek Salju */
+#snow-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.snowflake {
+  position: absolute;
+  top: -30px;
+  color: rgba(255, 255, 255, 0.85);
+  user-select: none;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(105vh) rotate(360deg);
+  }
+}
+
+/* Amplop */
+.scene {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.envelope-wrapper {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.25s ease;
+}
+
+.envelope-wrapper:hover {
+  transform: scale(1.05);
+}
+
+.envelope {
+  position: relative;
+  width: 240px;
+  height: 150px;
+  background-color: #c62828;
+  border-radius: 6px;
+  box-shadow: 0 18px 35px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.flap-left,
+.flap-right,
+.flap-bottom,
+.flap-top {
+  position: absolute;
+  inset: 0;
+}
+
+.flap-left {
+  background-color: #b71c1c;
+  clip-path: polygon(0 0, 52% 52%, 0 100%);
+}
+
+.flap-right {
+  background-color: #b71c1c;
+  clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+}
+
+.flap-bottom {
+  background-color: #d32f2f;
+  clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+}
+
+.flap-top {
+  background-color: #ef3b36;
+  clip-path: polygon(0 0, 100% 0, 50% 56%);
+}
+
+.seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: #cdccc6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  z-index: 2;
+}
+
+.hint-text {
+  color: #ffffff;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.3px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* Dekorasi Snowman (kiri bawah) */
+.snowman {
+  position: fixed;
+  bottom: 20px;
+  left: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+}
+
+.snowman-head {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  background-color: #fff;
+  border-radius: 50%;
+  margin-bottom: -8px;
+}
+
+.eye {
+  position: absolute;
+  top: 16px;
+  width: 5px;
+  height: 5px;
+  background-color: #111;
+  border-radius: 50%;
+}
+
+.eye.left {
+  left: 16px;
+}
+
+.eye.right {
+  right: 16px;
+}
+
+.nose {
+  position: absolute;
+  top: 23px;
+  left: 26px;
+  width: 0;
+  height: 0;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 14px solid #fb8c00;
+}
+
+.snowman-body-mid {
+  width: 72px;
+  height: 68px;
+  background-color: #fff;
+  border-radius: 50%;
+  margin-bottom: -14px;
+}
+
+.snowman-body-bottom {
+  width: 98px;
+  height: 92px;
+  background-color: #fff;
+  border-radius: 50%;
+}
+
+/* Dekorasi Pohon Cemara (kanan bawah) */
+.tree {
+  position: fixed;
+  bottom: 20px;
+  right: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+}
+
+.tree-layer {
+  width: 0;
+  height: 0;
+  border-left: solid transparent;
+  border-right: solid transparent;
+  border-bottom: solid #1b5e3c;
+}
+
+.tree-layer.top {
+  border-left-width: 34px;
+  border-right-width: 34px;
+  border-bottom-width: 44px;
+  margin-bottom: -18px;
+}
+
+.tree-layer.mid {
+  border-left-width: 48px;
+  border-right-width: 48px;
+  border-bottom-width: 54px;
+  margin-bottom: -20px;
+}
+
+.tree-layer.bottom {
+  border-left-width: 60px;
+  border-right-width: 60px;
+  border-bottom-width: 62px;
+}
+
+.tree-trunk {
+  width: 22px;
+  height: 18px;
+  background-color: #4e342e;
+}
+
+/* Modal Surat */
+.letter-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  z-index: 20;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.letter-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.letter-card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  max-height: 80vh;
+  background-color: #fffdf2;
+  border: 6px solid #ffffff;
+  outline: 2px solid #1b5e3c;
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateY(20px) scale(0.96);
+  transition: transform 0.3s ease;
+}
+
+.letter-overlay.active .letter-card {
+  transform: translateY(0) scale(1);
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #666;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.close-btn:hover {
+  color: #c62828;
+}
+
+.letter-content {
+  padding: 32px 28px;
+  overflow-y: auto;
+  color: #222;
+  line-height: 1.7;
+  font-size: 0.96rem;
+}
+
+.letter-icons {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.letter-content h1 {
+  font-family: 'Fredoka', sans-serif;
+  color: #c62828;
+  font-size: 1.5rem;
+  margin-bottom: 14px;
+}
+
+.dashed-divider {
+  border: none;
+  border-top: 2px dashed #c8c8c8;
+  margin-bottom: 20px;
+}
+
+.letter-content p {
+  margin-bottom: 14px;
+}
+
+/* Responsif untuk layar kecil */
+@media (max-width: 600px) {
+  .snowman {
+    left: 16px;
+    transform: scale(0.75);
+    transform-origin: bottom left;
+  }
+
+  .tree {
+    right: 16px;
+    transform: scale(0.75);
+    transform-origin: bottom right;
+  }
+}
