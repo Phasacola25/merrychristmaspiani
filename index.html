@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,60 +8,64 @@
   <link rel="stylesheet" href="style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Quicksand:wght@400;600&display=swap"
+    rel="stylesheet">
 </head>
+
 <body>
   <!-- Kontainer efek salju -->
   <div id="snow-container"></div>
 
   <!-- Dekorasi latar belakang -->
-  <div class="snowman" aria-hidden="true"> 
-    <div class="snowman-head">
-      <span class="eye left"></span>
-      <span class="eye right"></span>
-      <span class="nose"></span>
-    </div>
-    <div class="snowman-body-mid"></div>
-    <div class="snowman-body-bottom"></div>
-  </div>
-
-  <div class="tree" aria-hidden="true">
-    <div class="tree-layer top"></div>
-    <div class="tree-layer mid"></div>
-    <div class="tree-layer bottom"></div>
-    <div class="tree-trunk"></div>
-  </div>
+  <!-- Dekorasi menggunakan gambar ikon -->
+  <img src="pic/gingerbread.png" alt="Gingerbread Man" class="decor gingerbread" />
+  <img src="pic/christmas-tree.png" alt="Pohon Natal" class="decor christmas-tree" />
+  <img src="pic/wreth.png" alt="Wreth " class="decor wreth" />
+  <img src="pic/santa.png" alt="Santa" class="decor santa" />
 
   <!-- Konten utama (Amplop) -->
   <main class="scene">
-    <button class="envelope-wrapper" id="openLetter" aria-label="Buka amplop ucapan Natal">
+    <button class="envelope-wrapper" id="openLetter" aria-label="Buka surat ucapan Natal">
       <div class="envelope">
-        <div class="flap-left"></div>
-        <div class="flap-right"></div>
-        <div class="flap-bottom"></div>
-        <div class="flap-top"></div>
-        <div class="seal">🎄</div>
+        <div class="flap-top"></div> <!-- Lapisan 1: Paling belakang -->
+        <div class="letter-preview"> <!-- Lapisan 2: Kertas surat di tengah -->
+          <span class="preview-text">For Piani 💌</span>
+        </div>
+        <div class="flap-left"></div> <!-- Lapisan 3: Lipatan kiri -->
+        <div class="flap-right"></div> <!-- Lapisan 3: Lipatan kanan -->
+        <div class="flap-bottom"></div> <!-- Lapisan 4: Paling depan -->
       </div>
     </button>
-    <p class="hint-text">Klik Amplopnya Piani! 🎁</p>
   </main>
 
   <!-- Modal Surat -->
   <div class="letter-overlay" id="letterOverlay" aria-hidden="true">
     <div class="letter-card" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
       <button class="close-btn" id="closeLetter" aria-label="Tutup surat">&times;</button>
-      
+
       <div class="letter-content">
-        <div class="letter-icons">🦌 ✨</div>
-        <h1 id="letterTitle">Merry Christmas Piani! 🎅</h1>
+        <h1 id="letterTitle">Merry Christmas Piani 🎄</h1>
         <hr class="dashed-divider" />
 
         <!-- Edit isi surat di bawah ini -->
-        <p>lorem ipsum dolor sit amet</p>
+        <p>Semoga Natal kali ini membawa damai, sukacita, dan banyak kebahagiaan buat kamu, adek, mama, kakek, nenek
+          dan keluarga keluarga kamu.
+
+          <br> <br> Di Natal yang spesial ini, Natal pertama kalinya kita sama sama, semoga diberkati, dilindungi, dan
+          disertai Tuhan Yesus Kristus ➕
+
+          <br><br> Ini aku buat, tujuannya kasi memory ke kamu. Sekalian agak pamer dikit hasil kuliah aku 1,5 tahun ni.
+          Yaaa meskipun dibantu Gemini AI Plus Gratis aku sih.
+
+          <br><br> Kamu sehat terus, makan yang banyak ya duttt.
+
+          <br><br> Thank you for coming in my life Pii, i'm so great to feel that, love you piani❤️🎅
+        </p>
       </div>
     </div>
   </div>
 
   <script src="script.js"></script>
 </body>
+
 </html>
