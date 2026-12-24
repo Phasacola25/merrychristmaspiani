@@ -34,13 +34,13 @@ function closeLetter() {
 }
 
 // Generate efek salju
-function createSnowflakes(count = 28) {
+function createSnowflakes(count = 150) {
   for (let i = 0; i < count; i++) {
     const snowflake = document.createElement('span');
     snowflake.className = 'snowflake';
     snowflake.textContent = '❄';
 
-    const size = Math.random() * 14 + 10;
+    const size = Math.random() * 18 + 10;
     const left = Math.random() * 100;
     const duration = Math.random() * 8 + 7;
     const delay = Math.random() * 10;
